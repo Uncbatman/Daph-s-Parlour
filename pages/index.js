@@ -1,115 +1,175 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import data from '../data.json'
+import Layout from '../components/Layout'
 
 export default function Home() {
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              pages/index.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+    <Layout>
+      {/* Sticky Navigation */}
+      <nav style={{
+        position: 'sticky',
+        top: 0,
+        backgroundColor: '#1c1c1e',
+        zIndex: 1000,
+        padding: '10px 20px',
+        borderBottom: '1px solid #333',
+        display: 'flex',
+        gap: '20px',
+        justifyContent: 'center'
+      }}>
+        {['About', 'Services', 'Gallery', 'Contact'].map(section => (
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            key={section}
+            href={`#${section.toLowerCase()}`}
+            style={{ color: '#fff', textDecoration: 'none', fontWeight: '500' }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+            {section}
+          </a>
+        ))}
+      </nav>
+
+      {/* Hero Image */}
+      <img
+        src="/banner.jpg"
+        alt="Salon Banner"
+        style={{
+          width: '100%',
+          borderRadius: '16px',
+          marginBottom: '40px',
+          maxHeight: '400px',
+          objectFit: 'cover',
+          boxShadow: '0 6px 20px rgba(0,0,0,0.4)'
+        }}
+      />
+
+      <h1 style={{ fontSize: '3rem', color: '#fff', fontWeight: '700' }}>{data.name}</h1>
+      <h2 style={{ color: '#bbb', fontStyle: 'italic', marginBottom: '30px' }}>{data.tagline}</h2>
+
+      {/* Services */}
+      <section id="services">
+        <h3 style={{ color: '#d63384', fontSize: '1.5rem' }}>💇‍♀️ Services Offered</h3>
+        <ul style={{ lineHeight: 2, color: '#e5e5e5', paddingLeft: 20 }}>
+          {data.services.map((service, index) => (
+            <li key={index}>• {service}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* WhatsApp Buttons */}
+      <div style={{
+        margin: '40px 0',
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '15px'
+      }}>
+        <a href={`https://wa.me/${data.whatsapp}`} target="_blank" style={buttonStyle('#25D366')}>💬 Chat on WhatsApp</a>
+        <a href={`https://wa.me/${data.whatsapp}?text=Ningependa%20kufanya%20booking`} target="_blank" style={buttonStyle('#d63384')}>📅 Book Appointment</a>
+      </div>
+
+      {/* About Section */}
+      <section id="about" style={sectionStyle}>
+        <h3 style={{ fontSize: '1.5rem', color: '#d63384' }}>About Us</h3>
+        <p>{data.about}</p>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="gallery" style={{ marginTop: '60px' }}>
+        <h3 style={{ fontSize: '1.8rem', marginBottom: '20px', color: '#d63384', fontWeight: '600' }}>Our Work</h3>
+        <div style={galleryGrid}>
+          {[...Array(6)].map((_, i) => (
+            <img
+              key={i}
+              src={`/style${i + 1}.jpg`}
+              alt={`Style ${i + 1}`}
+              style={galleryImgStyle}
+              onMouseOver={e => e.currentTarget.style.transform = 'scale(1.03)'}
+              onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Testimonials */}
+      <section style={sectionStyle}>
+        <h3 style={{ fontSize: '1.5rem', color: '#d63384' }}>What Our Clients Say</h3>
+        <ul style={{ color: '#e5e5e5' }}>
+          <li>“Absolutely loved my braids! ⭐⭐⭐⭐⭐” – Sarah M.</li>
+          <li>“Very professional and kind staff.” – Judy W.</li>
+        </ul>
+      </section>
+
+      {/* Contact/Location */}
+      <section id="contact" style={sectionStyle}>
+        <h3 style={{ fontSize: '1.5rem', color: '#d63384' }}>Find Us</h3>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12..."
+          style={{ border: 0, width: '100%', height: '250px', borderRadius: '12px' }}
+          allowFullScreen=""
+          loading="lazy"
+        ></iframe>
+      </section>
+
+      {/* Floating WhatsApp Button */}
+      <a href={`https://wa.me/${data.whatsapp}`} target="_blank" style={floatingBtnStyle}>💬</a>
+
+      {/* Footer */}
+      <footer style={{ textAlign: 'center', padding: '20px', marginTop: '40px', color: '#777', fontSize: '0.9rem' }}>
+        Website created by <strong>UNC BATMAN INC.</strong>
       </footer>
-    </div>
-  );
+    </Layout>
+  )
+}
+
+const buttonStyle = (bg) => ({
+  flex: '1',
+  padding: '14px 28px',
+  background: bg,
+  color: '#fff',
+  borderRadius: '30px',
+  fontWeight: 'bold',
+  textDecoration: 'none',
+  textAlign: 'center',
+  fontSize: '1rem',
+  minWidth: '180px'
+})
+
+const sectionStyle = {
+  backgroundColor: '#2a2a2e',
+  padding: '30px 20px',
+  borderRadius: '12px',
+  boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
+  lineHeight: '1.7',
+  fontSize: '1rem',
+  color: '#e5e5e5',
+  marginTop: '40px'
+}
+
+const galleryGrid = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+  gap: '20px'
+}
+
+const galleryImgStyle = {
+  width: '100%',
+  height: '220px',
+  objectFit: 'cover',
+  borderRadius: '12px',
+  boxShadow: '0 4px 16px rgba(0,0,0,0.5)',
+  transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+  cursor: 'pointer'
+}
+
+const floatingBtnStyle = {
+  position: 'fixed',
+  bottom: '20px',
+  right: '20px',
+  backgroundColor: '#25D366',
+  color: '#fff',
+  padding: '14px 18px',
+  borderRadius: '50%',
+  fontSize: '1.5rem',
+  boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+  zIndex: 999,
+  textAlign: 'center',
+  textDecoration: 'none'
 }
